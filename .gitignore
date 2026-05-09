@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+test-env/
+venv/
+
+# pytest
+.pytest_cache/
+
+# Coverage
+htmlcov/
+.coverage
