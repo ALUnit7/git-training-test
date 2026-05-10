@@ -1,0 +1,39 @@
+{
+    "name": "Vision Toolkit Development",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "workspaceFolder": "/workspace",
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+    ],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cmake-tools",
+                "twxs.cmake",
+                "eamodio.gitlens"
+            ],
+            "settings": {
+                "cmake.sourceDirectory": "/workspace",
+                "cmake.buildDirectory": "/workspace/build",
+                "cmake.configureArgs": [
+                    "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+                ],
+                "files.associations": {
+                    "*.h": "cpp",
+                    "*.cpp": "cpp"
+                }
+            }
+        }
+    },
+    "postCreateCommand": "bash -c 'echo \"Container ready. To build: cd /workspace && mkdir -p build && cd build && cmake .. && make\"'",
+    "remoteUser": "root",
+    "runArgs": [
+        "--cap-add=SYS_PTRACE",
+        "--security-opt=seccomp=unconfined"
+    ],
+    "postStartCommand": "echo 'Dev container started. Use \"cd /workspace/build && make\" to build.'"
+}

@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: vision-toolkit-dev
+    volumes:
+      # 挂载源代码，实时同步
+      - .:/workspace
+      # 挂载构建缓存，避免重复编译
+      - build_cache:/workspace/build
+    working_dir: /workspace
+    stdin_open: true   # 保持 STDIN 打开
+    tty: true          # 分配伪终端
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    # GUI 支持（如果需要显示 OpenCV 窗口）
+    network_mode: host
+    # 或者使用以下配置：
+    # ports:
+    #   - "8080:8080"
+    # volumes:
+    #   - /tmp/.X11-unix:/tmp/.X11-unix:rw
+
+volumes:
+  build_cache:
