@@ -1,0 +1,10 @@
+build/
+*.o
+*.a
+.git
+.gitignore
+*.md
+.DS_Store
+__pycache__
+*.pyc
+submissions/
